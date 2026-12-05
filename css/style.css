@@ -811,3 +811,16 @@ body.scrolled nav a:hover{color:var(--gold)}
   .rtabs::-webkit-scrollbar{display:none}
   .rtabs button{flex:none;padding:9px 15px;font-size:12.5px}
 }
+
+/* ===== brands: 5 centred cards with bigger logos ===== */
+.brands{display:flex!important;flex-wrap:wrap;justify-content:center;gap:14px}
+.brand{flex:0 0 calc((100% - 56px) / 5);min-width:0}
+.blogo{width:88px;height:88px}
+.blogo img{padding:12px}
+.brand b{overflow-wrap:anywhere}
+@media(max-width:1000px){.brand{flex-basis:calc((100% - 28px) / 3)}}
+@media(max-width:480px){.brands{gap:10px}.brand{flex-basis:calc((100% - 10px) / 2)}.blogo{width:80px;height:80px}}
+/* logos fill the round badge (the two logos are already round) */
+.blogo{width:104px;height:104px}
+.blogo img{padding:2px;background:transparent}
+@media(max-width:480px){.blogo{width:92px;height:92px}}

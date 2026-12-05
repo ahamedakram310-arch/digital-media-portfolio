@@ -360,14 +360,13 @@ const DATA = {
     },
   ],
   brands: [
-    // HOW TO ADD: put the logo in a brands folder, then add a line. Delete the SAMPLE lines.
-    // {n:'Brand name', s:'What you did for them', logo:'brands/name.png'}   (no logo = initials are shown)
-    { n: "NMB Catering", s: "Social media content & Reels", logo: "" },
-    { n: "Your Brand", s: "Add logo & what you did", logo: "", sample: true },
-    { n: "Your Brand", s: "Add logo & what you did", logo: "", sample: true },
-    { n: "Your Brand", s: "Add logo & what you did", logo: "", sample: true },
-    { n: "Your Brand", s: "Add logo & what you did", logo: "", sample: true },
-    { n: "Your Brand", s: "Add logo & what you did", logo: "", sample: true },
+    // logos go in images/brands/ - just drop the file with the name below (png, jpg, webp or svg all work).
+    // n = brand name, s = what you did for them, logo = file name without the extension. No logo file = initials are shown.
+    { n: "NMB Catering", s: "Social media content & Reels", logo: "images/brands/nmb-catering" },
+    { n: "Moto Shell", s: "Reels & promotional content", logo: "images/brands/motoshell" },
+    { n: "Sunmoon Bridal", s: "Bridal videos & photography", logo: "images/brands/sunmoon-bridal" },
+    { n: "Codetech Technology", s: "Professional videos & digital content", logo: "images/brands/codetech-technology" },
+    { n: "Logo Designs", s: "Selected logo work", logo: "images/brands/logo-designs" },
   ],
   social: [
     { n: "Instagram", u: "https://instagram.com/" },
@@ -1243,10 +1242,19 @@ document.querySelectorAll(".cert").forEach((el) => {
 
 
 /* ===== BRANDS ===== */
+const BEXT = ["png", "jpg", "jpeg", "webp", "svg"];
+function brandLogoFallback(img) {
+  const k = (+img.dataset.k || 0) + 1; // try the next file type, then fall back to the initials
+  if (k < BEXT.length) {
+    img.dataset.k = k;
+    img.src = img.dataset.base + "." + BEXT[k];
+  } else img.outerHTML = `<i>${img.dataset.ini}</i>`;
+}
 $("#bgrid").innerHTML = DATA.brands
   .map((b, i) => {
-    const ini = b.sample ? "+" : b.n.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-    return `<div class="brand rv${b.sample ? " sample" : ""}" style="--bc:${CCOL[i % 6]};--d:${i * 0.07}s"><span class="blogo">${b.logo ? `<img src="${b.logo}" alt="${b.n}">` : `<i>${ini}</i>`}</span><b>${b.n}</b><small>${b.s || ""}</small></div>`;
+    const ini = b.n.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+    const base = (b.logo || "").replace(/\.(png|jpe?g|webp|svg)$/i, "");
+    return `<div class="brand rv" style="--bc:${CCOL[i % 6]};--d:${i * 0.07}s"><span class="blogo">${base ? `<img src="${base}.png" data-base="${base}" data-k="0" data-ini="${ini}" alt="${b.n}" loading="lazy" onerror="brandLogoFallback(this)">` : `<i>${ini}</i>`}</span><b>${b.n}</b><small>${b.s || ""}</small></div>`;
   })
   .join("");
 document.querySelectorAll(".brand.rv").forEach((el) => io.observe(el));
