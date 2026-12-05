@@ -753,3 +753,44 @@ body.scrolled nav a:hover{color:var(--gold)}
   .rsec .wrap{padding-bottom:50px}
 }
 @media(max-height:560px) and (orientation:landscape){#reels.reels{--cw:34vh}}
+
+/* ===================== EXPERIENCE v2: 5 boxes + background design ===================== */
+.exsec{position:relative;overflow:hidden}
+.exsec .wrap{position:relative;z-index:2}
+.xbg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.xbg:before{content:'';position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--gold) 38%,transparent) 1px,transparent 1.6px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,transparent 72%)}
+.xb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3;animation:bl 14s infinite alternate ease-in-out}
+.xb.a{width:380px;height:380px;left:-110px;top:8%;background:var(--gold)}
+.xb.b{width:340px;height:340px;right:-90px;top:30%;background:#3aa0ff;animation-delay:-6s;opacity:.22}
+.xb.c2{width:300px;height:300px;left:40%;bottom:-120px;background:#ec4899;animation-delay:-9s;opacity:.16}
+.xwm{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;white-space:nowrap;font:600 clamp(90px,19vw,270px)/1 var(--fh);color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--gold) 26%,transparent)}
+.xdust{position:absolute;inset:0;overflow:hidden}
+.xdust i{position:absolute;font-style:normal;color:var(--gold);opacity:0;animation:hs 10s linear infinite}
+.xsub{margin:-14px 0 40px}
+.xgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.xcard{grid-column:span 2;position:relative;overflow:hidden;padding:30px 26px 28px;border-radius:22px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.xcard:nth-child(4),.xcard:nth-child(5){grid-column:span 3}
+.xcard.rv{transition:opacity 1s,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.xcard.rv.in:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 24px 50px -22px color-mix(in srgb,var(--gold) 70%,transparent)}
+.xn{position:absolute;right:18px;top:6px;font:600 64px/1 var(--fh);color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--gold) 40%,transparent);transition:-webkit-text-stroke-color .4s}
+.xcard:hover .xn{-webkit-text-stroke-color:var(--gold)}
+.xi{display:grid;place-items:center;width:52px;height:52px;margin-bottom:16px;border-radius:16px;font-size:24px;background:color-mix(in srgb,var(--gold) 16%,transparent);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.xcard:hover .xi{transform:rotate(-8deg) scale(1.1);background:color-mix(in srgb,var(--gold) 30%,transparent)}
+.xcard h3{color:var(--gold);font-size:25px;margin:0 0 6px}
+.xcard p{font-size:13.5px;line-height:1.75;opacity:.9;margin:0}
+.xl{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),#3aa0ff);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.xcard:hover .xl{width:100%}
+@media(max-width:900px){
+  .xgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .xcard,.xcard:nth-child(4),.xcard:nth-child(5){grid-column:auto}
+  .xcard:last-child{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .xgrid{grid-template-columns:minmax(0,1fr)}
+  .xcard:last-child{grid-column:auto}
+  .xcard{padding:24px 20px 22px;border-radius:18px}
+  .xcard h3{font-size:23px}
+  .xn{font-size:52px}
+  .xsub{margin:-8px 0 28px;padding:0 10px}
+  .xb{filter:blur(70px)}
+}

@@ -250,22 +250,39 @@ const DATA = {
     { t: "Social Media", l: "Planning, content & ads" },
   ],
   experience: [
-    // optional: when:'2024 - Present' and org:'Company' show on the card once you add them
+    // ic = icon, t = title, d = description. optional: when:'2024 - Present' and org:'Company' show on the card once you add them
     {
+      ic: "&#128247;",
       t: "Photography & Video",
       d: "Events, weddings, portraits and promotional films.",
       when: "",
       org: "",
     },
     {
+      ic: "&#128241;",
       t: "Social Media Management",
       d: "Instagram page management, content publishing and growth.",
       when: "",
       org: "",
     },
     {
+      ic: "&#128200;",
       t: "Digital Marketing",
       d: "Campaign creatives and website digital marketing for businesses.",
+      when: "",
+      org: "",
+    },
+    {
+      ic: "&#127916;",
+      t: "Video Editing & Reels",
+      d: "Short-form edits, promotional videos and branded Instagram Reels.",
+      when: "",
+      org: "",
+    },
+    {
+      ic: "&#127912;",
+      t: "Graphic Design & Branding",
+      d: "Social media creatives, posters, brand identity and marketing materials.",
       when: "",
       org: "",
     },
@@ -375,8 +392,16 @@ $("#reels").innerHTML = DATA.reels
   .join("");
 $("#rtot").textContent = String(DATA.reels.length).padStart(2, "0");
 $("#exp").innerHTML = DATA.experience
-  .map((e) => card(e.t, e.d, [e.org, e.when].filter(Boolean).join(" · ")))
+  .map((e, i) => {
+    const w = [e.org, e.when].filter(Boolean).join(" · ");
+    return `<div class="xcard rv"><span class="xn">${String(i + 1).padStart(2, "0")}</span><span class="xi">${e.ic || "&#10022;"}</span><h3>${e.t}</h3>${w ? `<small class="cw">${w}</small>` : ""}<p>${e.d}</p><i class="xl"></i></div>`;
+  })
   .join("");
+$("#xdust").innerHTML = Array.from(
+  { length: 14 },
+  () =>
+    `<i style="left:${Math.random() * 100}%;top:${20 + Math.random() * 80}%;font-size:${8 + Math.random() * 10}px;animation-delay:${-Math.random() * 10}s;animation-duration:${8 + Math.random() * 8}s">&#10022;</i>`,
+).join("");
 $("#fsocial").innerHTML = $("#social").innerHTML = DATA.social
   .map((s) => `<a href="${s.u}" target="_blank">${s.n}</a>`)
   .join("");
