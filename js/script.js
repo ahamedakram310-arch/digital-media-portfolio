@@ -370,7 +370,7 @@ const RC = ["#ff3d81", "#7c3aed", "#06b6d4", "#f59e0b", "#22c55e", "#ff6a3d", "#
 $("#reels").innerHTML = DATA.reels
   .map(
     (r, i) =>
-      `<div class="reel rv" data-i="${i}" style="--rc:${RC[i % RC.length]};--dl:${i * 90}ms">${r.img ? `<img src="${r.img}" alt="">` : `<div class="poster"><i>&#9654;</i></div>`}${r.v ? `<video src="${r.v}#t=0.1" muted loop playsinline preload="metadata"></video>` : ""}<span class="rnum">${String(i + 1).padStart(2, "0")}</span>${r.v ? `<span class="wmk">ahamedportfolio</span>` : ""}<span class="rtag">&#9654; Reel</span><span class="rt">${r.t}</span><div class="ric"><i>&#9829;</i><i>&#128172;</i><i>&#10148;</i></div><div class="ro"><b>${r.t}</b><span class="wr" data-ig="${r.ig || ""}">&#9654; Watch reel</span><u class="rbar"></u></div></div>`,
+      `<div class="rcard" data-i="${i}" style="--rc:${RC[i % RC.length]}">${r.img ? `<img class="rc-img" src="${r.img}" alt="" loading="lazy">` : `<div class="poster"><i>&#9654;</i></div>`}${r.v ? `<video data-src="${r.v}" muted loop playsinline preload="none"></video>` : ""}<span class="rc-num">${String(i + 1).padStart(2, "0")}</span>${r.v ? `<span class="wmk">ahamedportfolio</span>` : ""}<span class="rc-tag">&#9654; Reel</span><div class="rc-info"><b>${r.t}</b><small>${r.sub || "Instagram Reel"}</small><span class="wr" data-ig="${r.ig || ""}">&#9654; Watch reel</span></div></div>`,
   )
   .join("");
 $("#rtot").textContent = String(DATA.reels.length).padStart(2, "0");
@@ -558,31 +558,131 @@ addEventListener("keydown", (e) => {
   else if (["ArrowLeft", "ArrowUp"].includes(e.key)) stepViewer(-1);
 });
 
-/* ---------- featured reels: hover preview, click opens reel viewer ---------- */
-document.querySelectorAll(".reel").forEach((r) => {
-  const v = r.querySelector("video");
-  if (v) v.addEventListener("error", () => v.remove()); // file missing -> keep the cover
-  r.onclick = (e) => {
+/* ---------- featured reels: swipe carousel (mobile first) ---------- */
+(function () {
+  const track = $("#reels"),
+    cards = [...track.children],
+    n = cards.length,
+    cs = $("#case");
+  if (cs) cs.remove(); // project detail card removed
+  const hint = $(".rsec .small");
+  if (hint) hint.innerHTML = "Explore selected video projects &middot; swipe or use the arrows, tap a reel to watch";
+  const wrap = document.createElement("div");
+  wrap.className = "rwrap";
+  track.parentNode.insertBefore(wrap, track);
+  const mkBtn = (cls, ch, label) => {
+    const b = document.createElement("button");
+    b.className = "rarrow " + cls;
+    b.innerHTML = ch;
+    b.setAttribute("aria-label", label);
+    return b;
+  };
+  const prev = mkBtn("rp", "&#8249;", "Previous reel"),
+    next = mkBtn("rn", "&#8250;", "Next reel");
+  wrap.append(prev, track, next);
+  const dots = document.createElement("div");
+  dots.className = "rdots";
+  dots.innerHTML = cards.map((_, i) => `<i data-i="${i}"></i>`).join("");
+  $(".rcount").insertAdjacentElement("beforebegin", dots);
+  const pad = (i) => String(i + 1).padStart(2, "0");
+  let cur = -1,
+    raf = 0;
+  const loadVid = (c) => {
+    const v = c.querySelector("video");
+    if (v && !v.getAttribute("src")) {
+      v.src = v.dataset.src + "#t=0.1";
+      v.addEventListener("error", () => v.remove());
+    }
+    return v;
+  };
+  function setActive(i) {
+    if (i === cur) return;
+    cur = i;
+    cards.forEach((c, k) => {
+      const on = k === i;
+      c.classList.toggle("on", on);
+      if (Math.abs(k - i) <= 1) loadVid(c); // only the visible neighbours load
+      const v = c.querySelector("video");
+      if (!v) return;
+      if (on) v.play().catch(() => {});
+      else v.pause();
+    });
+    [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
+    $("#rn").textContent = pad(i);
+    $("#rtot").textContent = pad(n - 1);
+    prev.disabled = i === 0;
+    next.disabled = i === n - 1;
+  }
+  function goTo(i) {
+    i = Math.max(0, Math.min(n - 1, i));
+    const c = cards[i];
+    track.scrollTo({
+      left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }
+  function nearest() {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0,
+      bd = 1e9;
+    cards.forEach((c, k) => {
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < bd) {
+        bd = d;
+        best = k;
+      }
+    });
+    return best;
+  }
+  track.addEventListener(
+    "scroll",
+    () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setActive(nearest()));
+    },
+    { passive: true },
+  );
+  prev.onclick = () => goTo(cur - 1);
+  next.onclick = () => goTo(cur + 1);
+  dots.onclick = (e) => {
+    const d = e.target.closest("i");
+    if (d) goTo(+d.dataset.i);
+  };
+  track.addEventListener("click", (e) => {
+    const c = e.target.closest(".rcard");
+    if (!c) return;
+    const k = +c.dataset.i;
+    if (k !== cur) return goTo(k); // tap a side card -> bring it to the centre
     const w = e.target.closest(".wr");
     if (w) {
-      // "Watch reel" button -> the Instagram reel
-      e.stopPropagation();
       if (w.dataset.ig) window.open(w.dataset.ig, "_blank", "noopener");
       return;
     }
-    openViewer(DATA.reels, +r.dataset.i, "reel"); // click the video -> play with sound
-  };
-});
-// cards play muted: the hovered / highlighted one plays, the others rest
-setInterval(() => {
-  document.querySelectorAll("#reels .reel").forEach((r) => {
-    const v = r.querySelector("video");
-    if (!v) return;
-    const on = r.matches(":hover") || r.classList.contains("auto");
-    if (on && v.paused) v.play().catch(() => {});
-    else if (!on && !v.paused) v.pause();
+    openViewer(DATA.reels, k, "reel"); // tap the centre reel -> play with sound
   });
-}, 250);
+  addEventListener("keydown", (e) => {
+    if ($("#lb").classList.contains("on")) return;
+    const r = track.getBoundingClientRect();
+    if (r.top > innerHeight * 0.6 || r.bottom < innerHeight * 0.4) return;
+    if (e.key === "ArrowRight") goTo(cur + 1);
+    else if (e.key === "ArrowLeft") goTo(cur - 1);
+  });
+  /* pause the preview when the section is off screen, resume when it is back */
+  new IntersectionObserver(
+    (es) => {
+      const v = cards[cur] && cards[cur].querySelector("video");
+      if (!v) return;
+      if (es[0].isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    },
+    { threshold: 0.15 },
+  ).observe(track);
+  const start = () => {
+    cur = -1;
+    setActive(0);
+  };
+  start();
+})();
 
 /* ---------- doors: hover opens (CSS), click = flash -> new page ---------- */
 $("#doors").onclick = (e) => {
@@ -928,59 +1028,6 @@ let jp = 0,
     });
     $(".halo").style.translate = `${x * -24}px ${y * -16}px`;
   });
-})();
-
-/* ===== FEATURED REELS: auto-cycling highlight ===== */
-(function () {
-  const box = $("#reels"),
-    rs = [...box.children],
-    cs = $("#case");
-  let a = 0,
-    over = false,
-    shown = -1;
-  const pad = (i) => String(i + 1).padStart(2, "0");
-  function showCase(i) {
-    if (i === shown) return;
-    shown = i;
-    const r = DATA.reels[i];
-    cs.style.setProperty("--rc", RC[i % RC.length]);
-    const rows = [
-      ["Objective", r.obj],
-      ["Role & creative approach", r.role],
-      ["Result", r.res],
-    ].filter((x) => x[1]);
-    cs.className = "case";
-    void cs.offsetWidth;
-    cs.className = "case swap" + (rows.length ? "" : " solo");
-    cs.innerHTML = `<div><p class="ck">Project ${pad(i)}</p><h3>${r.t}</h3><p class="csub">${r.sub || ""}</p>${r.del ? `<div class="ctags">${r.del.map((d) => `<span>${d}</span>`).join("")}</div>` : ""}</div>${rows.length ? `<dl>${rows.map((x) => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl>` : ""}`;
-  }
-  const mark = (i) => {
-    rs.forEach((r, k) => r.classList.toggle("auto", k === i && !over));
-    $("#rn").textContent = pad(i);
-    showCase(i);
-  };
-  box.addEventListener("mouseenter", () => {
-    over = true;
-    rs.forEach((r) => r.classList.remove("auto"));
-  });
-  box.addEventListener("mouseleave", () => {
-    over = false;
-    mark(a);
-  });
-  box.addEventListener("mouseover", (e) => {
-    const r = e.target.closest(".reel");
-    if (r) {
-      const i = +r.dataset.i;
-      $("#rn").textContent = pad(i);
-      showCase(i);
-    }
-  });
-  mark(0);
-  setInterval(() => {
-    if (over) return;
-    a = (a + 1) % rs.length;
-    mark(a);
-  }, 3600);
 })();
 
 /* ===== TOOLS: click a logo -> background becomes that software ===== */
