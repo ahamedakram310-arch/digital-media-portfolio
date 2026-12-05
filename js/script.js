@@ -23,54 +23,57 @@ const DATA = {
     // each reel = one project. ig = the Instagram reel link (plays inside the site). Optional: v:'videos/name.mp4' to use your own video file instead, img:'images/cover.jpg' for a cover photo.
     // Fill t (project), sub, obj (objective), role (your approach), del (deliverables), res (results - only add REAL numbers)
     {
-      t: "NMB Catering",
-      sub: "Social Media Content & Creative Campaign",
-      obj: "Create engaging content to promote the catering brand.",
-      role: "Develop a strong visual hook, edit the video and create a brand-focused Reel.",
-      del: ["Video editing", "Thumbnail design", "Social media creative"],
-      res: "",
+      cat: "bridal",
+      t: "Bridal Video 01",
+      sub: "Bridal videos",
       img: "",
       v: "videos/reel1.mp4",
       ig: "https://www.instagram.com/reel/DcfIonfoe1s/",
     },
     {
-      t: "Instagram Reel 02",
-      sub: "Instagram Reel",
+      cat: "bridal",
+      t: "Bridal Video 02",
+      sub: "Bridal videos",
       img: "",
       v: "videos/reel2.mp4",
       ig: "https://www.instagram.com/reel/Ddc11MNymeh/",
     },
     {
-      t: "Instagram Reel 03",
-      sub: "Instagram Reel",
+      cat: "catering",
+      t: "Catering Video 01",
+      sub: "Catering videos",
       img: "",
       v: "videos/reel3.mp4",
       ig: "https://www.instagram.com/reel/DdNZLHFBlPt/",
     },
     {
-      t: "Instagram Reel 04",
-      sub: "Instagram Reel",
+      cat: "catering",
+      t: "Catering Video 02",
+      sub: "Catering videos",
       img: "",
       v: "videos/reel4.mp4",
       ig: "https://www.instagram.com/reel/DXeXbu8iHK2/",
     },
     {
-      t: "Instagram Reel 05",
-      sub: "Instagram Reel",
+      cat: "pro",
+      t: "Professional Video 01",
+      sub: "Professional videos",
       img: "",
       v: "videos/reel5.mp4",
       ig: "https://www.instagram.com/reel/DP5Fgwlj__D/",
     },
     {
-      t: "Instagram Reel 06",
-      sub: "Instagram Reel",
+      cat: "pro",
+      t: "Professional Video 02",
+      sub: "Professional videos",
       img: "",
       v: "videos/reel6.mp4",
       ig: "https://www.instagram.com/reel/Df49jRUyBG0/",
     },
     {
-      t: "Instagram Reel 07",
-      sub: "Instagram Reel",
+      cat: "pro",
+      t: "Professional Video 03",
+      sub: "Professional videos",
       img: "",
       v: "videos/reel7.mp4",
       ig: "https://www.instagram.com/reel/DeEqDVaSSEY/",
@@ -383,11 +386,16 @@ $("#doors").innerHTML = DATA.services
       `<article class="door svc rv" style="--c:${s.c}"><div class="svc-bg"><img src="${s.items[0].img}" alt="${s.n}" loading="lazy"></div><span class="svc-num">0${i + 1}</span><span class="svc-count">${s.items.length} ${s.kind === "video" ? "videos" : "works"}</span><div class="svc-panel"><h4>${s.n}</h4><ul>${s.pts.map((p) => `<li>${p}</li>`).join("")}</ul><span class="svc-btn">${s.btn} <i>&rarr;</i></span></div></article>`,
   )
   .join("");
+const CATS = {
+  bridal: { n: "Bridal", c: "#ff3d81" },
+  catering: { n: "Catering", c: "#f59e0b" },
+  pro: { n: "Professional", c: "#3aa0ff" },
+};
 const RC = ["#ff3d81", "#7c3aed", "#06b6d4", "#f59e0b", "#22c55e", "#ff6a3d", "#e11d48"];
 $("#reels").innerHTML = DATA.reels
   .map(
     (r, i) =>
-      `<div class="rcard" data-i="${i}" style="--rc:${RC[i % RC.length]}">${r.img ? `<img class="rc-img" src="${r.img}" alt="" loading="lazy">` : `<div class="poster"><i>&#9654;</i></div>`}${r.v ? `<video data-src="${r.v}" muted loop playsinline preload="none"></video>` : ""}<span class="rc-num">${String(i + 1).padStart(2, "0")}</span>${r.v ? `<span class="wmk">ahamedportfolio</span>` : ""}<span class="rc-tag">&#9654; Reel</span><div class="rc-info"><b>${r.t}</b><small>${r.sub || "Instagram Reel"}</small><span class="wr" data-ig="${r.ig || ""}">&#9654; Watch reel</span></div></div>`,
+      `<div class="rcard" data-i="${i}" style="--rc:${(CATS[r.cat] || {}).c || RC[i % RC.length]}">${r.img ? `<img class="rc-img" src="${r.img}" alt="" loading="lazy">` : `<div class="poster"><i>&#9654;</i></div>`}${r.v ? `<video data-src="${r.v}" muted loop playsinline preload="none"></video>` : ""}<span class="rc-num">${String(i + 1).padStart(2, "0")}</span>${r.v ? `<span class="wmk">ahamedportfolio</span>` : ""}<span class="rc-tag">${(CATS[r.cat] || {}).n || "Reel"}</span><div class="rc-info"><b>${r.t}</b><small>${r.sub || "Instagram Reel"}</small><span class="wr" data-ig="${r.ig || ""}">&#9654; Watch reel</span></div></div>`,
   )
   .join("");
 $("#rtot").textContent = String(DATA.reels.length).padStart(2, "0");
@@ -607,7 +615,20 @@ addEventListener("keydown", (e) => {
   wrap.append(prev, track, next);
   const dots = document.createElement("div");
   dots.className = "rdots";
-  dots.innerHTML = cards.map((_, i) => `<i data-i="${i}"></i>`).join("");
+  dots.innerHTML = cards
+    .map((_, i) => `<i data-i="${i}"${i && DATA.reels[i].cat !== DATA.reels[i - 1].cat ? ' class="g"' : ""}></i>`)
+    .join("");
+  const groups = Object.keys(CATS).filter((k) => DATA.reels.some((r) => r.cat === k));
+  const tabs = document.createElement("div");
+  tabs.className = "rtabs";
+  tabs.innerHTML = groups
+    .map((k) => `<button data-k="${k}" style="--tc:${CATS[k].c}">${CATS[k].n}<small>${DATA.reels.filter((r) => r.cat === k).length}</small></button>`)
+    .join("");
+  wrap.insertAdjacentElement("beforebegin", tabs);
+  tabs.onclick = (e) => {
+    const b = e.target.closest("button");
+    if (b) goTo(DATA.reels.findIndex((r) => r.cat === b.dataset.k));
+  };
   $(".rcount").insertAdjacentElement("beforebegin", dots);
   const pad = (i) => String(i + 1).padStart(2, "0");
   let cur = -1,
@@ -633,6 +654,9 @@ addEventListener("keydown", (e) => {
       else v.pause();
     });
     [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
+    const cat = DATA.reels[i].cat;
+    dots.style.setProperty("--dc", (CATS[cat] || {}).c || "#ff3d81");
+    [...tabs.children].forEach((b) => b.classList.toggle("on", b.dataset.k === cat));
     $("#rn").textContent = pad(i);
     $("#rtot").textContent = pad(n - 1);
     prev.disabled = i === 0;

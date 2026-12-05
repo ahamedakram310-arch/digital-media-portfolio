@@ -794,3 +794,20 @@ body.scrolled nav a:hover{color:var(--gold)}
   .xsub{margin:-8px 0 28px;padding:0 10px}
   .xb{filter:blur(70px)}
 }
+
+/* ===== reel categories: tabs + coloured dots ===== */
+.rtabs{display:flex;justify-content:center;gap:10px;margin:26px auto 0;padding:0 16px;flex-wrap:wrap}
+.rtabs button{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;min-height:42px;border-radius:30px;background:#ffffff0f;border:1px solid color-mix(in srgb,var(--tc) 55%,transparent);color:#f4f4f8;font:600 13px var(--fb);letter-spacing:.3px;transition:background .3s,transform .3s,box-shadow .3s}
+.rtabs button:hover{letter-spacing:.3px;transform:translateY(-2px);background:color-mix(in srgb,var(--tc) 22%,transparent)}
+.rtabs button small{display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:11px;background:color-mix(in srgb,var(--tc) 35%,transparent)}
+.rtabs button.on{background:var(--tc);border-color:var(--tc);color:#fff;box-shadow:0 10px 26px -10px var(--tc)}
+.rtabs button.on small{background:#0003}
+.rwrap{margin-top:6px}
+.rdots i.on{background:var(--dc,#ff3d81)}
+.rdots i.g{margin-left:12px}
+.rc-tag{background:var(--rc)}
+@media(max-width:560px){
+  .rtabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-top:18px;padding:0 20px}
+  .rtabs::-webkit-scrollbar{display:none}
+  .rtabs button{flex:none;padding:9px 15px;font-size:12.5px}
+}
