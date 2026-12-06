@@ -967,3 +967,12 @@ body.viewing #lb{background:#000;-webkit-backdrop-filter:none;backdrop-filter:no
 #lbc video{transform:translateZ(0);-webkit-transform:translateZ(0);background:#000}
 #lb .vctl,#lb .lnav,#lb #lbx{-webkit-backdrop-filter:none;backdrop-filter:none}
 .vwrap.vwm:after{will-change:auto}
+
+/* ===== preloader v3: black isometric cube loader on white ===== */
+.pbg{background:#fff}
+.plsvg{filter:none!important}
+.plsvg polygon{fill:#fff;stroke:#0a0a12;stroke-width:3.2;stroke-linejoin:round}
+.plt{display:none}
+.pname{color:#0a0a12!important;margin-top:8px}
+.psub{color:#5b21b6!important}
+#pre .pl{width:min(260px,64vw)}

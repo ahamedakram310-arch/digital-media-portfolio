@@ -451,6 +451,57 @@ const io = new IntersectionObserver(
 );
 document.querySelectorAll(".rv,.rv-l,.rv-r").forEach((el) => io.observe(el));
 
+/* ---------- preloader: isometric cube loader (8 outlined cubes slide apart and lock back together) ---------- */
+(function () {
+  const svg = document.getElementById("cubes");
+  if (!svg) return;
+  const NS = "http://www.w3.org/2000/svg",
+    S = 38, A = S * 0.866, H = S * 0.5, T = 2400;
+  const P = (x, y, z) => [((x - y) * A).toFixed(1), ((x + y) * H - z * S).toFixed(1)];
+  const pts = (arr) => arr.map((p) => P(...p).join(",")).join(" ");
+  const cubes = [];
+  for (let i = 0; i < 2; i++)
+    for (let j = 0; j < 2; j++)
+      for (let k = 0; k < 2; k++) {
+        const g = document.createElementNS(NS, "g");
+        [
+          [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], /* top   */
+          [[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]], /* left  */
+          [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]], /* right */
+        ].forEach((f) => {
+          const p = document.createElementNS(NS, "polygon");
+          p.setAttribute("points", pts(f));
+          g.appendChild(p);
+        });
+        svg.appendChild(g);
+        const n = i * 4 + j * 2 + k,
+          axis = [(n + (i ^ j)) % 3],
+          dir = [i ? 1 : -1, j ? 1 : -1, k ? 1 : -1];
+        cubes.push({ g, i, j, k, axis: axis[0], sign: dir[axis[0]], delay: (n % 4) * 0.07 + (n > 3 ? 0.04 : 0), amp: 1 + (n % 3 === 0 ? 0.5 : 0) });
+      }
+  const ss = (x) => x * x * (3 - 2 * x);
+  const t0 = performance.now();
+  (function frame(now) {
+    if (!document.getElementById("pre")) return;
+    const c = ((now - t0) / T) % 1;
+    cubes.forEach((q) => {
+      let u = c - q.delay;
+      u = u - Math.floor(u);
+      const w = Math.max(0, Math.min(1, Math.min((u - 0.1) / 0.3, (0.85 - u) / 0.3)));
+      const d = ss(w) * q.amp * q.sign, off = [0, 0, 0];
+      off[q.axis] = d;
+      q.x = q.i + off[0]; q.y = q.j + off[1]; q.z = q.k + off[2];
+    });
+    cubes.sort((a, b) => a.x + a.y + a.z - (b.x + b.y + b.z));
+    cubes.forEach((q) => {
+      const [px, py] = P(q.x - q.i, q.y - q.j, q.z - q.k), [bx, by] = P(q.i - 1, q.j - 1, q.k - 1);
+      q.g.setAttribute("transform", `translate(${(+px + +bx).toFixed(1)} ${(+py + +by).toFixed(1)})`);
+      svg.appendChild(q.g); /* re-append = painter's order by depth */
+    });
+    requestAnimationFrame(frame);
+  })(performance.now());
+})();
+
 /* ---------- preloader: monogram, progress, curtain reveal ---------- */
 setTimeout(() => $("#pre").classList.add("go"), 2500);
 setTimeout(() => {
