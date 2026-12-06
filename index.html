@@ -17,22 +17,16 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body class="dark">
-    <!-- 01. PRELOADER: black screen, gold AA monogram draws itself, name, progress, curtain opens -->
+    <!-- 01. PRELOADER: two sets of rings draw themselves and spin (gold + sky blue), name, curtain opens -->
     <div id="pre">
       <div class="pbg"></div>
-      <i class="vf tl"></i><i class="vf tr"></i><i class="vf bl"></i><i class="vf br"></i>
-      <span class="prec"><i></i>REC</span><span class="pexp">f/1.8 &nbsp; ISO 100 &nbsp; 1/60</span>
-      <div class="pap">
-        <svg viewBox="-100 -100 200 200" aria-hidden="true">
-          <defs><mask id="pm"><rect x="-100" y="-100" width="200" height="200" fill="#fff"/><polygon class="phex" points="60,0 30,52 -30,52 -60,0 -30,-52 30,-52" fill="#000"/></mask></defs>
-          <circle class="ptk" r="97"/>
-          <circle r="90" fill="#0a0805" stroke="#b8975f" stroke-width="1.4"/>
-          <g mask="url(#pm)"><g class="pwg" stroke="#b8975f" stroke-width=".9" stroke-opacity=".7"><polygon points="0,0 90.0,0.0 45.0,77.9" fill="#1c150a"/><polygon points="0,0 45.0,77.9 -45.0,77.9" fill="#2a2010"/><polygon points="0,0 -45.0,77.9 -90.0,0.0" fill="#1c150a"/><polygon points="0,0 -90.0,0.0 -45.0,-77.9" fill="#2a2010"/><polygon points="0,0 -45.0,-77.9 45.0,-77.9" fill="#1c150a"/><polygon points="0,0 45.0,-77.9 90.0,-0.0" fill="#2a2010"/></g></g>
-          <polygon class="phex pol" points="60,0 30,52 -30,52 -60,0 -30,-52 30,-52" fill="none" stroke="#f3dfae" stroke-width="1.2"/>
+      <div class="pl" aria-hidden="true">
+        <svg class="plsvg" viewBox="-100 -100 200 200">
+          <g class="pg y"><ellipse rx="72" ry="36" pathLength="100" transform="rotate(0)"/><ellipse rx="72" ry="36" pathLength="100" transform="rotate(60)"/><ellipse rx="72" ry="36" pathLength="100" transform="rotate(120)"/></g>
+          <g class="pg b"><ellipse rx="72" ry="36" pathLength="100" transform="rotate(30)"/><ellipse rx="72" ry="36" pathLength="100" transform="rotate(90)"/><ellipse rx="72" ry="36" pathLength="100" transform="rotate(150)"/></g>
         </svg>
-        <span class="paa">AA</span>
+        <span class="plt">LOADING</span>
       </div>
-      <div class="pcnt"><b></b></div>
       <p class="pname" aria-label="Ahamed Akram"><span style="--i:0">A</span><span style="--i:1">H</span><span style="--i:2">A</span><span style="--i:3">M</span><span style="--i:4">E</span><span style="--i:5">D</span><span class="pgap"></span><span style="--i:7">A</span><span style="--i:8">K</span><span style="--i:9">R</span><span style="--i:10">A</span><span style="--i:11">M</span></p>
       <p class="psub">Digital Marketing &amp; Creative Content</p>
     </div>
@@ -274,7 +268,7 @@
         turn your idea into content that connects with your audience.
       </p>
       <div class="cgrid">
-        <form class="cform rv-l" id="cform" method="post" enctype="text/plain">
+        <form class="cform rv-l" id="cform">
           <div class="fld">
             <input id="f1" name="name" placeholder=" " required /><label
               for="f1"
@@ -299,7 +293,7 @@
             <textarea id="f4" name="msg" rows="5" placeholder=" "></textarea
             ><label for="f4">Tell me about your business and goals</label>
           </div>
-          <button class="send">Send Inquiry <span>&#10148;</span></button>
+          <button class="send">Send on WhatsApp <span>&#10148;</span></button>
         </form>
         <aside class="cinfo rv-r">
           <div class="orb2"><i></i><i></i><i></i><span>&#9993;</span></div>

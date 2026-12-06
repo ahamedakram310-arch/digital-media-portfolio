@@ -824,3 +824,43 @@ body.scrolled nav a:hover{color:var(--gold)}
 .blogo{width:104px;height:104px}
 .blogo img{padding:2px;background:transparent}
 @media(max-width:480px){.blogo{width:92px;height:92px}}
+
+/* ===================== PRELOADER v3: drawing rings (gold + sky blue) ===================== */
+#pre{--pa:#f3c969;--pb:#e0434b}   /* change these two colours to restyle the loader */
+.pbg{background:radial-gradient(circle at 50% 46%,#10141d 0,#05070a 66%)}
+.pl{position:relative;z-index:1;width:min(300px,70vw);aspect-ratio:1;display:grid;place-items:center;opacity:0;animation:pfade3 .5s .1s forwards;transition:opacity .4s,transform .8s cubic-bezier(.7,0,.2,1)}
+.plsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--pb) 35%,transparent))}
+.pg{transform-origin:0 0;animation:plspin 5s linear infinite}
+.pg.b{animation-direction:reverse;animation-duration:6.5s}
+.pg ellipse{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:0 100;animation:pldraw 2.5s cubic-bezier(.45,.05,.3,1) infinite}
+.pg.y ellipse{stroke:var(--pa)}.pg.b ellipse{stroke:var(--pb)}
+.pg ellipse:nth-child(2){animation-delay:.12s}.pg ellipse:nth-child(3){animation-delay:.24s}
+.pg.b ellipse{animation-delay:.06s}.pg.b ellipse:nth-child(2){animation-delay:.18s}.pg.b ellipse:nth-child(3){animation-delay:.3s}
+@keyframes pldraw{
+  0%{stroke-dasharray:0 100;stroke-dashoffset:0}
+  28%{stroke-dasharray:30 20;stroke-dashoffset:-12}
+  50%{stroke-dasharray:100 0;stroke-dashoffset:-30}
+  72%{stroke-dasharray:30 20;stroke-dashoffset:-60}
+  100%{stroke-dasharray:0 100;stroke-dashoffset:-100}
+}
+@keyframes plspin{to{transform:rotate(360deg)}}
+.plt{position:relative;font:600 12px var(--fb),sans-serif;letter-spacing:.38em;padding-left:.38em;color:var(--pa);text-shadow:0 0 14px color-mix(in srgb,var(--pa) 60%,transparent);animation:plpulse 1.25s ease-in-out infinite}
+@keyframes plpulse{50%{opacity:.25}}
+.pname{margin-top:26px}
+#pre.go .pl{opacity:0!important;transform:scale(1.15)}
+@media(prefers-reduced-motion:reduce){.pg,.pg ellipse{animation-duration:8s}}
+
+/* service cards no longer open a page */
+.door,.svc{cursor:default}
+.svc-btn{display:none}
+
+/* ===== social links: logo only, original brand look, no hover animation ===== */
+.social{display:flex;gap:14px;flex-wrap:wrap}
+.social a.sic,.foot .social a.sic{display:grid;place-items:center;flex:0 0 auto;width:46px;height:46px;padding:0;border-radius:50%;opacity:1;color:#fff;border:0;box-shadow:none;transform:none;animation:none;transition:none}
+.social a.sic::before,.social a.sic::after{display:none!important}
+.social a.sic svg{width:24px;height:24px;fill:currentColor;display:block}
+.social a.sic.instagram,.social a.sic.instagram:hover{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.social a.sic.whatsapp,.social a.sic.whatsapp:hover{background:#25d366}
+.social a.sic:hover,.foot .social a.sic:hover{transform:none;padding:0;color:#fff;box-shadow:none}
+.cinfo .social{margin-top:14px}
+.social a.sic{translate:none!important}
