@@ -864,3 +864,97 @@ body.scrolled nav a:hover{color:var(--gold)}
 .social a.sic:hover,.foot .social a.sic:hover{transform:none;padding:0;color:#fff;box-shadow:none}
 .cinfo .social{margin-top:14px}
 .social a.sic{translate:none!important}
+
+/* =====================================================================
+   LIGHT THEME v2  (only applies when the lamp is switched to light)
+   black ink, vivid violet / magenta / amber accents, crisp white cards
+   ===================================================================== */
+body:not(.dark){
+  --bg:#fbf8ff;--fg:#0a0a12;--gold:#8a5300;--card:#ffffff;--line:rgba(10,10,18,.12);
+  --ac1:#5b21b6;--ac2:#db2777;--ac3:#f59e0b;--grad:linear-gradient(100deg,#4c1d95 0%,#c026d3 48%,#f97316 100%);
+  --sh:0 1px 2px rgba(20,10,50,.06),0 12px 32px -12px rgba(76,29,149,.22);
+  background:var(--bg);color:var(--fg)}
+/* soft aurora behind everything (static, one layer = cheap on phones) */
+body:not(.dark):before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vmax 45vmax at 8% 0%,rgba(192,38,211,.16),transparent 60%),
+             radial-gradient(55vmax 40vmax at 100% 18%,rgba(59,130,246,.15),transparent 62%),
+             radial-gradient(50vmax 40vmax at 30% 100%,rgba(249,115,22,.14),transparent 60%)}
+/* text: real black, readable */
+body:not(.dark) p,body:not(.dark) li,body:not(.dark) .small{color:#0a0a12}
+body:not(.dark) .small,body:not(.dark) .xsub{opacity:.78}
+body:not(.dark) .hdesc{opacity:1;color:#15151f}
+body:not(.dark) .hero h1{color:#0a0a12}
+body:not(.dark) .hello{color:var(--ac1);font-weight:700}
+body:not(.dark) .role{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+body:not(.dark) .eyebrow{color:var(--ac2);font-weight:700}
+/* section titles get the gradient */
+body:not(.dark) h2:not(.gt),body:not(.dark) .about h2 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+body:not(.dark) .about h2{background:none;-webkit-text-fill-color:#0a0a12;color:#0a0a12}
+body:not(.dark) .about h2 em{-webkit-text-fill-color:transparent}
+/* outline watermark words: tinted, not grey */
+body:not(.dark) .wm{-webkit-text-stroke:1px rgba(91,33,182,.22)}
+body:not(.dark) .hmq{-webkit-text-stroke:1px rgba(91,33,182,.28);opacity:.7}
+body:not(.dark) .hblob{opacity:.45}body:not(.dark) .hblob.a{background:#c026d3}body:not(.dark) .hblob.b{background:#3b82f6}
+/* header */
+body:not(.dark) header:after{background:rgba(255,255,255,.88);box-shadow:0 1px 0 rgba(10,10,18,.08),0 8px 24px -12px rgba(76,29,149,.25)}
+body:not(.dark) header:before{background:rgba(255,255,255,.86)}
+body:not(.dark) nav a{color:#0a0a12}body:not(.dark) nav a:hover{color:var(--ac1)}
+body:not(.dark) .logo{background:var(--grad);color:#fff;box-shadow:0 6px 16px -6px #c026d3}
+body:not(.dark) .menu{border-color:rgba(10,10,18,.25);background:#fff}
+body:not(.dark) .menu i{background:#0a0a12}
+body:not(.dark) .cord{background:repeating-linear-gradient(#3b2a66 0 4px,#1a1030 4px 7px)}
+body:not(.dark) .bulb{background:linear-gradient(#fbbf24,#f97316);box-shadow:0 0 22px 4px rgba(249,115,22,.45)}
+body:not(.dark) nav.open,body:not(.dark) nav{--bg:#fbf8ff}
+/* buttons */
+body:not(.dark) .btn,body:not(.dark) .send,body:not(.dark) .cta .btn:first-child{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 14px 30px -12px rgba(192,38,211,.7)}
+body:not(.dark) .btn.ghost,body:not(.dark) .cta .btn+.btn{background:#fff;color:#0a0a12;border:1.5px solid #0a0a12;box-shadow:none}
+/* cards */
+body:not(.dark) .card,body:not(.dark) .xcard,body:not(.dark) .cert,body:not(.dark) .brand,body:not(.dark) .cinfo,body:not(.dark) .stat,body:not(.dark) .chip{
+  background:#fff;border:1px solid rgba(10,10,18,.09);box-shadow:var(--sh);backdrop-filter:none;-webkit-backdrop-filter:none;color:#0a0a12}
+body:not(.dark) .xcard h3,body:not(.dark) .brand h3,body:not(.dark) .cert h3{color:#0a0a12}
+body:not(.dark) .xcard .xn{color:rgba(91,33,182,.16)}
+body:not(.dark) .xcard .xl{background:var(--grad)}
+body:not(.dark) .cw,body:not(.dark) .brand small,body:not(.dark) .cert small{color:#3b3b4d;opacity:1}
+body:not(.dark) .chips span{background:#fff;border:1px solid rgba(91,33,182,.25);color:#2a1a5e;font-weight:500}
+body:not(.dark) .chips span:hover{background:var(--grad);color:#fff;border-color:transparent}
+body:not(.dark) .brand:hover,body:not(.dark) .xcard:hover,body:not(.dark) .cert:hover{box-shadow:0 20px 44px -16px rgba(192,38,211,.45)}
+/* tools list */
+body:not(.dark) .tgroup .tool{background:#fff;color:#0a0a12;border-bottom-color:rgba(10,10,18,.08)}
+body:not(.dark) .tool .tn,body:not(.dark) .tt b{color:#0a0a12}
+body:not(.dark) .tool small,body:not(.dark) .tt small{color:#3b3b4d;opacity:1}
+body:not(.dark) .thead,body:not(.dark) .thead small{color:#0a0a12}
+/* form */
+body:not(.dark) input,body:not(.dark) textarea{background:#fff;color:#0a0a12;border:1.5px solid rgba(10,10,18,.18);box-shadow:0 2px 0 rgba(10,10,18,.02)}
+body:not(.dark) input::placeholder,body:not(.dark) textarea::placeholder{color:#55556a}
+body:not(.dark) input:focus,body:not(.dark) textarea:focus{outline:0;border-color:var(--ac1);box-shadow:0 0 0 4px rgba(91,33,182,.14)}
+body:not(.dark) .clist a,body:not(.dark) .clist li{color:#0a0a12}
+body:not(.dark) .clist small{color:#55556a;opacity:1}
+body:not(.dark) .clist li>span:first-child,body:not(.dark) .clist .ci{background:linear-gradient(135deg,#ede9fe,#fce7f3);color:var(--ac1)}
+/* footer: deep ink with a violet glow instead of flat black */
+body:not(.dark) footer.foot{background:radial-gradient(80% 120% at 0% 0%,#2a1060 0%,transparent 55%),#07070d;border-top:0;position:relative}
+body:not(.dark) footer.foot:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+body:not(.dark) footer.foot,body:not(.dark) footer.foot p,body:not(.dark) footer.foot a,body:not(.dark) footer.foot li{color:#f4f1ff}
+body:not(.dark) footer.foot h4,body:not(.dark) footer.foot .logo{color:#fff}
+/* custom cursor + sparkles only make sense with a mouse */
+@media (hover:none),(max-width:800px){
+  #dot,#ring,#spot,.sp,.rip{display:none!important}
+}
+/* mobile: stunning but light on the GPU */
+@media (max-width:800px){
+  body:not(.dark) .hblob{filter:blur(48px);animation:none}
+  body:not(.dark) .hmq span,body:not(.dark) .hdust i{animation-duration:90s}
+  body:not(.dark) .hdust{display:none}
+  body:not(.dark) .card,body:not(.dark) .chip,body:not(.dark) .stat,body:not(.dark) .cinfo{backdrop-filter:none;-webkit-backdrop-filter:none}
+  body:not(.dark) .wrap{padding:64px 18px}
+  body:not(.dark) .hero h1{font-size:clamp(40px,12vw,56px)}
+  body:not(.dark) .cert,body:not(.dark) .xcard,body:not(.dark) .brand{box-shadow:0 1px 2px rgba(20,10,50,.06),0 8px 22px -12px rgba(76,29,149,.3)}
+}
+@media (prefers-reduced-motion:reduce){body:not(.dark) *{animation-duration:.01ms!important}}
+/* light v2 fixes */
+body.scrolled:not(.dark):not(.menu-open) .menu{border-color:rgba(10,10,18,.28)}
+body.scrolled:not(.dark):not(.menu-open) .menu i{background:#0a0a12}
+body.scrolled:not(.dark) nav a{color:#0a0a12}
+body.scrolled:not(.dark) nav a:hover{color:var(--ac1)}
+body:not(.dark) .rsec h2:not(.gt),body:not(.dark) .tsec h2:not(.gt),body:not(.dark) .jr h2:not(.gt){background:none;color:#ffd9f4;-webkit-text-fill-color:#ffd9f4}
+body:not(.dark) .pring{border-color:rgba(91,33,182,.4)}
+body:not(.dark) .cinfo .cico,body:not(.dark) .cinfo>div:first-child{--gold:#c026d3}
