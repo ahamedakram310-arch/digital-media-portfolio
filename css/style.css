@@ -958,3 +958,12 @@ body.scrolled:not(.dark) nav a:hover{color:var(--ac1)}
 body:not(.dark) .rsec h2:not(.gt),body:not(.dark) .tsec h2:not(.gt),body:not(.dark) .jr h2:not(.gt){background:none;color:#ffd9f4;-webkit-text-fill-color:#ffd9f4}
 body:not(.dark) .pring{border-color:rgba(91,33,182,.4)}
 body:not(.dark) .cinfo .cico,body:not(.dark) .cinfo>div:first-child{--gold:#c026d3}
+
+/* ===== smooth video playback (mobile first) ===== */
+body.viewing>*:not(#lb):not(script){visibility:hidden}
+body.viewing{overflow:hidden}
+body.viewing #lb{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none}
+#lbc{animation:none}
+#lbc video{transform:translateZ(0);-webkit-transform:translateZ(0);background:#000}
+#lb .vctl,#lb .lnav,#lb #lbx{-webkit-backdrop-filter:none;backdrop-filter:none}
+.vwrap.vwm:after{will-change:auto}

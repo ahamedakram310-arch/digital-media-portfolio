@@ -1,3 +1,11 @@
+/* ---- smooth video: while the video viewer is open, every background animation loop sleeps ---- */
+(function () {
+  const raf = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (cb) =>
+    raf((t) =>
+      document.body && document.body.classList.contains("viewing") ? window.requestAnimationFrame(cb) : cb(t),
+    );
+})();
 /* =====================================================================
    YOUR CONTENT - edit the DATA block. Replace picsum links with your own
    files (e.g. 'images/photo1.jpg') and VID with your own video (videos/clip1.mp4)
@@ -544,6 +552,11 @@ function startViewerVideo() {
 }
 function openViewer(list, i, mode) {
   vw = { list, i, mode };
+  /* free the phone: hide + pause everything behind the viewer so the video gets all the power */
+  document.body.classList.add("viewing");
+  document.querySelectorAll("video").forEach((v) => {
+    if (!v.closest("#lbc")) v.pause();
+  });
   drawViewer();
   $("#lb").classList.add("on");
   startViewerVideo();
@@ -555,6 +568,9 @@ function stepViewer(d) {
 function closeViewer() {
   $("#lb").classList.remove("on");
   $("#lbc").innerHTML = "";
+  document.body.classList.remove("viewing");
+  const rv = document.querySelector(".rcard.on video");
+  if (rv) rv.play().catch(() => {});
 }
 $("#lbp").onclick = () => stepViewer(-1);
 $("#lbn").onclick = () => stepViewer(1);
