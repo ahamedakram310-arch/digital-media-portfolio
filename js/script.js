@@ -769,6 +769,7 @@ addEventListener("keydown", (e) => {
     const w = e.target.closest(".wr");
     if (w) {
       if (w.dataset.ig) window.open(w.dataset.ig, "_blank", "noopener");
+      else if (DATA.reels[k].v) openViewer(DATA.reels, k, "");
       e.stopPropagation();
       return;
     }
