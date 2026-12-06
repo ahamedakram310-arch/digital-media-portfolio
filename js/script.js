@@ -77,6 +77,14 @@ const DATA = {
       v: "videos/reel6.mp4",
       ig: "https://www.instagram.com/reel/DP5Fgwlj__D/",
     },
+     {
+      cat: "pro",
+      t: "Professional Video 03",
+      sub: "Professional videos",
+      img: "",
+      v: "videos/reel7.mp4",
+      ig: "",
+    },
   ],
   services: [
     // pts = list shown inside the card, desc = intro shown at the top of the page that opens
