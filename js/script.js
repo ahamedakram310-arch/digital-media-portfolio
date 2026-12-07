@@ -91,7 +91,7 @@ const DATA = {
     {
       n: "Digital Marketing",
       slug: "digital-marketing",
-      cover: "images/services/01_Digital_Marketing.jpg",
+      cover: "images/services/01_Digital_Marketing.jpeg",
       kind: "grid",
       c: "#3aa0ff",
       btn: "View campaigns",
@@ -121,7 +121,7 @@ const DATA = {
     {
       n: "Social Media Marketing",
       slug: "social-media-marketing",
-      cover: "images/services/02_Social_Media_Marketing.jpg",
+      cover: "images/services/02_Social_Media_Marketing.jpeg",
       kind: "grid",
       c: "#a855f7",
       btn: "View content",
@@ -151,7 +151,7 @@ const DATA = {
     {
       n: "Graphic Design",
       slug: "graphic-design",
-      cover: "images/services/03_Graphic_Design.jpg",
+      cover: "images/services/03_Graphic_Design.jpeg",
       kind: "grid",
       c: "#ef4444",
       btn: "View designs",
@@ -181,7 +181,7 @@ const DATA = {
     {
       n: "Photography",
       slug: "photography",
-      cover: "images/services/04_Photography.jpg",
+      cover: "images/services/04_Photography.jpeg",
       kind: "photo",
       c: "#22c55e",
       btn: "View photos",
@@ -211,7 +211,7 @@ const DATA = {
     {
       n: "Videography",
       slug: "videography",
-      cover: "images/services/05_Videography.jpg",
+      cover: "images/services/05_Videography.jpeg",
       kind: "video",
       c: "#f0b44a",
       btn: "View videos",
@@ -344,31 +344,25 @@ const DATA = {
     // EMPTY = the section hides itself. Add REAL feedback like this: {n:'Client name', r:'Business / project', d:'"What they said"'},
   ],
   certificates: [
-    // HOW TO ADD: put the file in the certificates folder, then add a line. Delete the SAMPLE lines.
+    // HOW TO ADD: put the file in the certificates folder, then add a line.
     // {t:'Certificate name', org:'Issued by', year:'2025', img:'certificates/name.jpg'}   or use pdf:'certificates/name.pdf'
     {
-      t: "Your Certificate Title",
-      org: "Issuing organisation",
-      year: "",
-      img: "",
-      pdf: "",
-      sample: true,
+      t: "Digital Marketing - Certificate of Completion",
+      org: "Login360, Chennai",
+      year: "2023",
+      img: "images/certificates/digital-marketing-login360.jpg",
     },
     {
-      t: "Your Certificate Title",
-      org: "Issuing organisation",
+      t: "Digital Marketing Internship (3 months)",
+      org: "Rell Technology",
       year: "",
-      img: "",
-      pdf: "",
-      sample: true,
+      img: "images/certificates/internship-rell-technology.jpg",
     },
     {
-      t: "Your Certificate Title",
-      org: "Issuing organisation",
-      year: "",
-      img: "",
-      pdf: "",
-      sample: true,
+      t: "Experience Certificate - Graphic Designer",
+      org: "Codetech Technology",
+      year: "2024-2025",
+      img: "images/certificates/experience-codetech-technology.jpg",
     },
   ],
   brands: [
