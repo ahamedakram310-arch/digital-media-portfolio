@@ -984,3 +984,6 @@ body.viewing #lb{background:#000;-webkit-backdrop-filter:none;backdrop-filter:no
 #works.rsec:after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--bg))}
 @media(max-width:800px){#works.rsec:after{height:140px}#tools .wrap{padding-top:24px}}
 body:not(.dark) #works.rsec:after{height:110px}
+
+/* Codetech letter: show the top (company title) in the card */
+.cert .cimg img[src*="codetech"]{object-position:top;transform-origin:top}
