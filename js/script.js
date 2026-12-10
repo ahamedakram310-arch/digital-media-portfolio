@@ -97,7 +97,9 @@ const DATA = {
       btn: "View campaigns",
       desc: "Digital marketing strategy, paid ad campaigns, SEO and performance-driven support to grow your business online.",
       pts: [
-        "Paid Ads Campaigns",
+        "Market Research",
+        "Competitor Analysis",
+        "Google Ads Campaign",
         "SEO & Website Traffic",
         "Campaign Strategy",
         "Performance Reports",
@@ -125,8 +127,9 @@ const DATA = {
       kind: "grid",
       c: "#a855f7",
       btn: "View content",
-      desc: "Social media content planning, Instagram, Facebook and TikTok page management, Reels strategy and engaging posts that grow your audience.",
+      desc: "Meta ads, Social media content planning, Instagram, Facebook and TikTok page management, Reels strategy and engaging posts that grow your audience.",
       pts: [
+        "Meta Ads",
         "Instagram, Facebook & TikTok Management",
         "Post & Story Designs",
         "Reels & Viral Content",
@@ -155,8 +158,9 @@ const DATA = {
       kind: "grid",
       c: "#ef4444",
       btn: "View designs",
-      desc: "Social media creatives, promotional posters, logos, brand identity and marketing materials.",
+      desc: "Broucher design, Social media creatives, promotional posters, logos, brand identity and marketing materials.",
       pts: [
+        "Brochure Design",
         "Social media creatives",
         "Promotional posters",
         "Brand identity design",
