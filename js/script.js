@@ -29,6 +29,23 @@ const tel = (n) => "tel:" + n.replace(/[^+\d]/g, "");
 const DATA = {
   reels: [
     // ig = Instagram reel link (plays inside the site via embed + "Open on Instagram" link)
+    // CONFERENCE reels come first, so the Conference tab is the first one shown
+    {
+      cat: "conference",
+      t: "Bahrain Veterinary Conference 01",
+      sub: "Conference videos",
+      img: "",
+      v: "videos/reel7.mp4",
+      ig: "", // paste the Instagram reel link here (optional)
+    },
+    {
+      cat: "conference",
+      t: "Bahrain Veterinary Conference 02",
+      sub: "Conference videos",
+      img: "",
+      v: "videos/reel8.mp4",
+      ig: "", // paste the Instagram reel link here (optional)
+    },
     {
       cat: "bridal",
       t: "Bridal Video 01",
@@ -77,14 +94,7 @@ const DATA = {
       v: "videos/reel6.mp4",
       ig: "https://www.instagram.com/reel/DP5Fgwlj__D/",
     },
-     {
-      cat: "pro",
-      t: "Professional Video 03",
-      sub: "Professional videos",
-      img: "",
-      v: "videos/reel7.mp4",
-      ig: "",
-    },
+
   ],
   services: [
     // pts = list shown inside the card, desc = intro shown at the top of the page that opens
@@ -333,14 +343,14 @@ const DATA = {
       y: "Grow",
       tag: "Step 04",
       t: "Social Media & Digital Marketing",
-      d: "Instagram, Facebook and TikTok page management, content publishing and website digital marketing.",
+      d: "Instagram, Facebook and TikTok page management, Meta Ads campaign management, and content publishing.",
       c: "#22c55e",
     },
     {
       y: "Today",
       tag: "Now",
       t: "Digital Marketing & Creative Content",
-      d: "Combining strategy and creativity to help brands build a strong digital presence.",
+      d: "Building brand visibility through creative strategies and impactful campaigns.",
       c: "#f0b44a",
     },
   ],
@@ -395,6 +405,7 @@ $("#doors").innerHTML = DATA.services
   )
   .join("");
 const CATS = {
+  conference: { n: "Conference", c: "#10b981" },
   bridal: { n: "Bridal", c: "#ff3d81" },
   catering: { n: "Catering", c: "#f59e0b" },
   pro: { n: "Professional", c: "#3aa0ff" },
